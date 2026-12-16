@@ -1,0 +1,2 @@
+let currentTime = 0;
+
