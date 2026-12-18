@@ -1,38 +1,79 @@
 let currentTime = 0;
 let rv = 0;
 let breakTime = 0;
-
-document.getElementById("workStartButton").addEventListener("click", function() {
-    console.log("Work timer started");
-    if(rv === 0) {
-        rv = setInterval(function () {
-        currentTime++; 
-        console.log("Current time:", currentTime);
-        updateTimerDisplay(currentTime);
-    }, 1000);
-
+let working = true;
+document.getElementById("workStartButton").addEventListener("click", function () {
+    if (working === true) {
+        startWorkTimer();
     }
-        
+    else {
+        startBreakTimer();
+    }
+
 });
 
-document.getElementById("workPauseButton").addEventListener("click", function() {
+function startWorkTimer() {
+    if (rv === 0) {
+        rv = setInterval(function () {
+            currentTime++;
+            console.log("Current time:", currentTime);
+            updateTimerDisplay(currentTime);
+        }, 1000);
+     }
+}
+
+function startBreakTimer() {
+    if(breakTime <= 0){
+        switchMode();
+        return;
+    }
+    if (rv === 0){
+        rv = setInterval(function () {
+            breakTime--;
+            if (breakTime <= 0) {
+                clearInterval(rv);
+                rv = 0;
+                // Break is over, back to work.
+                switchMode();
+            }
+
+            console.log("Current time:", breakTime);
+            updateTimerDisplay(breakTime);
+        }, 1000);
+    }
+}
+
+document.getElementById("workPauseButton").addEventListener("click", function () {
     console.log("Work timer paused");
     clearInterval(rv);
     rv = 0;
 });
 
-document.getElementById("workStopButton").addEventListener("click", function() {
+document.getElementById("workStopButton").addEventListener("click", function () {
     console.log("Work timer stopped");
     clearInterval(rv);
     rv = 0;
     breakTime = Math.floor(currentTime / 5);
+    switchMode();
     console.log("Break time calculated:", breakTime);
     currentTime = 0;
-    updateTimerDisplay(0);
+    updateTimerDisplay(breakTime);
 });
 
+function switchMode() {
+    let workingId = document.getElementById("workingIdentifier");
+    if(working === true){
+        workingId.textContent = "Break time!";
+        working = false;
+    }
+    else{
+        workingId.textContent = "Working...";
+        working = true;
+    }
+}
+
 function updateTimerDisplay(time) {
-    document.getElementById("hours").textContent = String(Math.floor(currentTime / 3600)).padStart(2, '0');
-    document.getElementById("minutes").textContent = String(Math.floor(currentTime / 60) % 60).padStart(2, '0');
-    document.getElementById("seconds").textContent = String(currentTime % 60).padStart(2, '0');
+    document.getElementById("hours").textContent = String(Math.floor(time / 3600)).padStart(2, '0');
+    document.getElementById("minutes").textContent = String(Math.floor(time / 60) % 60).padStart(2, '0');
+    document.getElementById("seconds").textContent = String(time % 60).padStart(2, '0');
 }
