@@ -17,6 +17,7 @@ document.getElementById("workStartButton").addEventListener("click", function ()
 function startWorkTimer() {
     if (rv === 0) {
         startTime = Date.now() - (currentTime * 1000);
+        document.getElementById("topicSelect").disabled = true;
         rv = setInterval(function () {
             currentTime = Math.floor((Date.now() - startTime) / 1000);
             console.log("Current time:", currentTime);
@@ -31,6 +32,7 @@ function startBreakTimer() {
         return;
     }
     if (rv === 0){
+
         breakEnd = Date.now() + (breakTime * 1000);
         rv = setInterval(function () {
             breakTime = Math.ceil((breakEnd - Date.now()) / 1000);
@@ -54,14 +56,16 @@ document.getElementById("workPauseButton").addEventListener("click", function ()
 
 document.getElementById("workStopButton").addEventListener("click", function () {
     console.log("Work timer stopped");
+    document.getElementById("topicSelect").disabled = false;
     clearInterval(rv);
     rv = 0;
     breakTime = Math.floor(currentTime / 5);
     switchMode();
     console.log("Break time calculated:", breakTime);
-    let currentWorkTime = parseInt(localStorage.getItem("WorkTime")) || 0;
+    let currentTopic = document.getElementById("topicSelect").value;
+    let currentWorkTime = parseInt(localStorage.getItem(currentTopic)) || 0;
     currentWorkTime += currentTime;
-    localStorage.setItem("WorkTime", currentWorkTime);
+    localStorage.setItem(currentTopic, currentWorkTime);
     currentTime = 0;
     updateTimerDisplay(breakTime);
 });
