@@ -4,6 +4,15 @@ let breakTime = 0;
 let working = true;
 let startTime = 0;
 let breakEnd = 0;
+let topicList = JSON.parse(localStorage.getItem("topicList")) || [];
+
+topicList.forEach(topic => {
+    const option = document.createElement("option");
+    option.value = topic;
+    option.textContent = topic;
+    document.getElementById("topicSelect").appendChild(option);
+});
+
 document.getElementById("workStartButton").addEventListener("click", function () {
     if (working === true) {
         startWorkTimer();
@@ -25,6 +34,21 @@ function startWorkTimer() {
         }, 1000);
      }
 }
+
+document.getElementById("add").addEventListener("click", function () {
+    const newTopicInput = document.getElementById("newTopicInput");
+    const newTopic = newTopicInput.value.trim();
+    if (newTopic) {
+        const option = document.createElement("option");
+        option.value = newTopic;
+        option.textContent = newTopic;
+        document.getElementById("topicSelect").appendChild(option);
+        topicList.push(newTopic);
+        localStorage.setItem("topicList", JSON.stringify(topicList));
+        newTopicInput.value = "";
+    }
+});
+
 
 function startBreakTimer() {
     if(breakTime <= 0){
