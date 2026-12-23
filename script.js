@@ -38,7 +38,7 @@ function startWorkTimer() {
 document.getElementById("add").addEventListener("click", function () {
     const newTopicInput = document.getElementById("newTopicInput");
     const newTopic = newTopicInput.value.trim();
-    if (newTopic) {
+    if (newTopic !== "" && !topicList.includes(newTopic)) {
         const option = document.createElement("option");
         option.value = newTopic;
         option.textContent = newTopic;
