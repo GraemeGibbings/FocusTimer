@@ -59,6 +59,9 @@ document.getElementById("workStopButton").addEventListener("click", function () 
     breakTime = Math.floor(currentTime / 5);
     switchMode();
     console.log("Break time calculated:", breakTime);
+    let currentWorkTime = parseInt(localStorage.getItem("WorkTime")) || 0;
+    currentWorkTime += currentTime;
+    localStorage.setItem("WorkTime", currentWorkTime);
     currentTime = 0;
     updateTimerDisplay(breakTime);
 });
