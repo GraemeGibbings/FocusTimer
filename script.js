@@ -2,6 +2,7 @@ let currentTime = 0;
 let rv = 0;
 let breakTime = 0;
 let working = true;
+let startTime = 0;
 document.getElementById("workStartButton").addEventListener("click", function () {
     if (working === true) {
         startWorkTimer();
@@ -14,8 +15,9 @@ document.getElementById("workStartButton").addEventListener("click", function ()
 
 function startWorkTimer() {
     if (rv === 0) {
+        startTime = Date.now() - (currentTime * 1000);
         rv = setInterval(function () {
-            currentTime++;
+            currentTime = Math.floor((Date.now() - startTime) / 1000);
             console.log("Current time:", currentTime);
             updateTimerDisplay(currentTime);
         }, 1000);
@@ -33,7 +35,6 @@ function startBreakTimer() {
             if (breakTime <= 0) {
                 clearInterval(rv);
                 rv = 0;
-                // Break is over, back to work.
                 switchMode();
             }
 
