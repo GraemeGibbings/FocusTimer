@@ -3,6 +3,7 @@ let rv = 0;
 let breakTime = 0;
 let working = true;
 let startTime = 0;
+let breakEnd = 0;
 document.getElementById("workStartButton").addEventListener("click", function () {
     if (working === true) {
         startWorkTimer();
@@ -30,8 +31,9 @@ function startBreakTimer() {
         return;
     }
     if (rv === 0){
+        breakEnd = Date.now() + (breakTime * 1000);
         rv = setInterval(function () {
-            breakTime--;
+            breakTime = Math.ceil((breakEnd - Date.now()) / 1000);
             if (breakTime <= 0) {
                 clearInterval(rv);
                 rv = 0;
